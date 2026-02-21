@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #0a0a0f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+    }
+
+    /* خلفية متحركة */
+    body::before {
+      content: '';
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(99, 51, 255, 0.15), transparent 70%);
+      top: -100px;
+      left: -100px;
+      animation: drift 8s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(0, 200, 180, 0.1), transparent 70%);
+      bottom: -100px;
+      right: -100px;
+      animation: drift 10s ease-in-out infinite alternate-reverse;
+      pointer-events: none;
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0); }
+      to   { transform: translate(60px, 60px); }
+    }
+
+    h1 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+      margin-bottom: 3rem;
+    }
+
+    .quote-card {
+      position: relative;
+      max-width: 680px;
+      width: 90%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 24px;
+      padding: 3.5rem;
+      backdrop-filter: blur(20px);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.05),
+        0 40px 80px rgba(0,0,0,0.6),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* علامة الاقتباس الكبيرة */
+    .quote-card::before {
+      content: '\201C';
+      position: absolute;
+      top: -0.5rem;
+      left: 2.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem;
+      color: rgba(99, 51, 255, 0.4);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .text {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 2rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tags a {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(99, 51, 255, 0.9);
+      background: rgba(99, 51, 255, 0.1);
+      border: 1px solid rgba(99, 51, 255, 0.25);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .tags a:hover {
+      background: rgba(99, 51, 255, 0.25);
+      border-color: rgba(99, 51, 255, 0.6);
+      color: #fff;
+    }
+
+    /* زر جديد */
+    .refresh-btn {
+      margin-top: 2.5rem;
+      padding: 0.75rem 2rem;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .refresh-btn:hover {
+      border-color: rgba(99, 51, 255, 0.5);
+      color: rgba(255,255,255,0.8);
+      box-shadow: 0 0 20px rgba(99, 51, 255, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>— Random Quote —</h1>
+
+  <div class="quote-card">
+    <span class="text">{{ Quote }}</span>
+    <div class="tags">
+      {% for tag in Types %}
+        <a>{{ tag.text }}</a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <a href="/" class="refresh-btn">New Quote →</a>
+
+</body>
+</html>
