@@ -41,7 +41,7 @@ source venv/bin/activate  # Windows: venv\Scripts\activate
 
 **3. Install dependencies**
 ```bash
-pip install flask requests beautifulsoup4 lxml
+pip install -r requirements.txt
 ```
 
 ---
@@ -49,7 +49,7 @@ pip install flask requests beautifulsoup4 lxml
 ## ▶️ Usage
 
 ```bash
-python main.py
+python app.py
 ```
 
 Then open your browser at:
@@ -66,10 +66,12 @@ Every time you visit `/` or click **New Quote**, the app fetches a fresh random 
 ```
 random-quote-app/
 │
-├── main.py               # Flask app + scraping logic
+├── app.py               # Flask app + scraping logic
+├── requirements.txt     # Packages Needed
 ├── templates/
 │   └── index.html        # Frontend template
 └── README.md
+
 ```
 
 ---
